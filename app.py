@@ -7,6 +7,18 @@ from PIL import Image
 import re
 from datetime import datetime
 from groq import Groq
+from dotenv import load_dotenv
+load_dotenv()
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+# 3. Define groq_client globally (CRITICAL FIX)
+if GROQ_API_KEY:
+    groq_client = Groq(api_key=GROQ_API_KEY)
+    print("✅ Groq Client initialized.")
+else:
+    groq_client = None
+    print("⚠️ WARNING: Groq Client NOT initialized. Check your .env file.")
 
 app = Flask(__name__)
 
@@ -19,17 +31,6 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
-
-# =========================
-# ✅ Groq API FIX
-# =========================
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
-if not GROQ_API_KEY:
-    print("⚠️ WARNING: GROQ_API_KEY not set. Using fallback key (NOT SAFE)")
-    GROQ_API_KEY = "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"  
-
-groq_client = Groq(api_key=GROQ_API_KEY)
 
 # =========================
 # Globals

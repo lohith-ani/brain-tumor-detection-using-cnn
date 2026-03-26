@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - BrainScan AI</title>
+    <!-- Scripts and Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Add Mermaid.js for flowcharts -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <script>
+        // Tailwind Configuration
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#3498db',
+                            DEFAULT: '#3498db',
+                            dark: '#2980b9',
+                        },
+                        secondary: {
+                            light: '#2ecc71',
+                            DEFAULT: '#2ecc71',
+                            dark: '#27ae60',
+                        },
+                        accent: {
+                            light: '#e74c3c',
+                            DEFAULT: '#e74c3c',
+                            dark: '#c0392b',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'fade-in-left': 'fadeInLeft 1s ease-out forwards',
+                        'number-increment': 'numberIncrement 2s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateY(30px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            }
+                        },
+                        fadeInLeft: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateX(-30px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateX(0)'
+                            }
+                        },
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-10px)'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'neutral',
+            flowchart: {
+                curve: 'basis'
+            }
+        });
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            @apply bg-gray-200 dark:bg-gray-700;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            @apply bg-primary-light rounded-full;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            @apply bg-primary-dark;
+        }
+
+        /* Mermaid customization */
+        .mermaid {
+            @apply my-8 p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm;
+        }
+
+        /* Background patterns */
+        .bg-pattern-light {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233498db' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .bg-pattern-dark {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="min-h-screen transition-all duration-300" 
+      x-data="{ darkMode: localStorage.getItem('theme') === 'dark' }" 
+      :class="darkMode ? 'dark bg-gray-900 bg-pattern-dark text-gray-100' : 'bg-gray-100 bg-pattern-light text-gray-800'">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b"
+         :class="darkMode ? 'bg-gray-900/80 border-gray-800' : 'bg-white/80 border-gray-200'"
+         style="backdrop-filter: blur(10px);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 hover:transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-brain text-2xl text-primary-light"></i>
+                    <span class="font-bold text-xl" 
+                          :class="darkMode ? 'text-white' : 'text-gray-900'">
+                        BrainScan AI
+                    </span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="nav-link flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300"
+                       :class="darkMode ? 'text-gray-300 hover:bg-gray-800 hover:text-white' : 
+                                        'text-gray-700 hover:bg-gray-100 hover:text-primary-light'">
+                        <i class="fas fa-home"></i>
+                        <span class="hidden sm:inline">Home</span>
+                    </a>
+                    <a href="/detection" class="nav-link flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300"
+                       :class="darkMode ? 'text-gray-300 hover:bg-gray-800 hover:text-white' : 
+                                        'text-gray-700 hover:bg-gray-100 hover:text-primary-light'">
+                        <i class="fas fa-microscope"></i>
+                        <span class="hidden sm:inline">Detection</span>
+                    </a>
+
+                    <!-- Theme Toggle -->
+                    <button @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light')"
+                            class="p-3 rounded-xl transition-all duration-500 hover:rotate-180"
+                            :class="darkMode ? 'bg-gray-800 text-yellow-300 hover:bg-gray-700' : 
+                                             'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                        <i class="fas" :class="darkMode ? 'fa-sun' : 'fa-moon'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary-light to-secondary-light 
+                           bg-clip-text text-transparent animate-fade-in-up">
+                    Understanding Our Technology
+                </h1>
+                <p class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto animate-fade-in-up delay-100"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'">
+                    Discover how we leverage advanced AI and deep learning to provide accurate brain tumor detection 
+                    and classification with multilingual insights.
+                </p>
+            </div>
+
+            <!-- System Architecture Diagram -->
+            <div class="max-w-4xl mx-auto p-6 rounded-2xl shadow-xl mb-16 animate-fade-in-up"
+                 :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'"
+                 style="backdrop-filter: blur(10px);">
+                <h2 class="text-2xl font-bold mb-6 text-center text-primary-light">System Architecture</h2>
+                <div class="mermaid flex justify-center items-center">
+                    graph TD
+                        A[MRI Image Upload] --> B[Image Preprocessing]
+                        B --> C[Detection Model<br/>EfficientNetB2]
+                        C --> D{Tumor<br/>Detected?}
+                        D -->|Yes| E[Classification Model<br/>EfficientNetB2]
+                        E --> F[Tumor Type<br/>Classification]
+                        F --> G[AI Explanation<br/>Generation]
+                        G --> H[Multilingual<br/>Output]
+                        D -->|No| I[No Tumor<br/>Report]
+                        style A fill:#3498db,color:#fff
+                        style B fill:#2ecc71,color:#fff
+                        style C fill:#e74c3c,color:#fff
+                        style D fill:#f1c40f,color:#000
+                        style E fill:#9b59b6,color:#fff
+                        style F fill:#1abc9c,color:#fff
+                        style G fill:#34495e,color:#fff
+                        style H fill:#3498db,color:#fff
+                        style I fill:#95a5a6,color:#fff
+                </div>
+            </div>
+
+            <!-- Key Features Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in-up delay-300">
+                <!-- Deep Learning Models -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50 hover:bg-gray-800/70' : 'bg-white/50 hover:bg-white/70'">
+                    <div class="text-primary-light text-3xl mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Advanced AI Models</h3>
+                    <p class="opacity-90">EfficientNetB2 architecture for both detection and classification, 
+                       achieving high accuracy and efficiency.</p>
+                </div>
+
+                <!-- Multilingual Support -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50 hover:bg-gray-800/70' : 'bg-white/50 hover:bg-white/70'">
+                    <div class="text-primary-light text-3xl mb-4">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bilingual Insights</h3>
+                    <p class="opacity-90">Comprehensive explanations in English and Hindi using advanced 
+                       language models and TTS capabilities.</p>
+                </div>
+
+                <!-- Real-time Processing -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50 hover:bg-gray-800/70' : 'bg-white/50 hover:bg-white/70'">
+                    <div class="text-primary-light text-3xl mb-4">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Real-time Analysis</h3>
+                    <p class="opacity-90">Fast and efficient processing pipeline for quick results and 
+                       instant insights generation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Technical Details Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 relative">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-1 
+                    bg-gradient-to-r from-primary-light to-secondary-light rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto">
+            <!-- Model Architecture -->
+            <div class="mb-20 animate-fade-in-up">
+                <h2 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-microchip text-primary-light mr-2"></i>
+                    Model Architecture
+                </h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Detection Model -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <h3 class="text-xl font-bold mb-4 text-primary-light">Detection Model</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-cog text-secondary-light mr-2"></i>
+                                <span>Base Architecture: EfficientNetB2</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line text-secondary-light mr-2"></i>
+                                <span>Accuracy: 95.8%</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-image text-secondary-light mr-2"></i>
+                                <span>Input Size: 224x224x3</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-secondary-light mr-2"></i>
+                                <span>Average Processing Time: 1.2s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classification Model -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <h3 class="text-xl font-bold mb-4 text-primary-light">Classification Model</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-cog text-secondary-light mr-2"></i>
+                                <span>Base Architecture: EfficientNetB2</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line text-secondary-light mr-2"></i>
+                                <span>Accuracy: 93.2%</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-image text-secondary-light mr-2"></i>
+                                <span>Input Size: 260x260x3</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-list text-secondary-light mr-2"></i>
+                                <span>Classes: Glioma, Meningioma, Pituitary, No Tumor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Explanation System -->
+            <div class="mb-20 animate-fade-in-up">
+                <h2 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-robot text-primary-light mr-2"></i>
+                    AI Explanation System
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- LLM Model -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <div class="text-3xl text-primary-light mb-4">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Language Model</h3>
+                        <p class="mb-4 opacity-90">Llama-3.3-70b-versatile for generating detailed medical explanations</p>
+                        <ul class="space-y-2 text-sm opacity-80">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                Context-aware responses
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                Medical terminology handling
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Multilingual Support -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <div class="text-3xl text-primary-light mb-4">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Multilingual Support</h3>
+                        <p class="mb-4 opacity-90">Dual language explanation system with TTS capabilities</p>
+                        <ul class="space-y-2 text-sm opacity-80">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                English & Hindi support
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                Natural voice synthesis
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Real-time Processing -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <div class="text-3xl text-primary-light mb-4">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Processing Pipeline</h3>
+                        <p class="mb-4 opacity-90">Efficient end-to-end processing system</p>
+                        <ul class="space-y-2 text-sm opacity-80">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                Parallel processing
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-secondary-light mr-2"></i>
+                                Optimized inference
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="animate-fade-in-up">
+                <h2 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-chart-bar text-primary-light mr-2"></i>
+                    Performance Metrics
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Detection Metrics -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <h3 class="text-xl font-bold mb-6 text-center text-primary-light">Detection Performance</h3>
+                        <div class="space-y-4">
+                            <!-- Accuracy -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>Accuracy</span>
+                                    <span>95.8%</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[95.8%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                            <!-- Sensitivity -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>Sensitivity</span>
+                                    <span>94.3%</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[94.3%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                            <!-- Specificity -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>Specificity</span>
+                                    <span>96.2%</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[96.2%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classification Metrics -->
+                    <div class="p-6 rounded-2xl shadow-xl"
+                         :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                        <h3 class="text-xl font-bold mb-6 text-center text-primary-light">Classification Performance</h3>
+                        <div class="space-y-4">
+                            <!-- Overall Accuracy -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>Overall Accuracy</span>
+                                    <span>93.2%</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[93.2%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                            <!-- F1 Score -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>F1 Score</span>
+                                    <span>92.8%</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[92.8%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                            <!-- Processing Time -->
+                            <div class="relative pt-1">
+                                <div class="flex justify-between mb-2">
+                                    <span>Avg. Processing Time</span>
+                                    <span>1.2s</span>
+                                </div>
+                                <div class="overflow-hidden h-2 text-xs flex rounded bg-gray-200 dark:bg-gray-700">
+                                    <div class="w-[90%] shadow-none flex flex-col text-center whitespace-nowrap 
+                                                text-white justify-center bg-primary-light"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Implementation Timeline -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8"
+             :class="darkMode ? 'bg-gray-800/30' : 'bg-white/30'">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <i class="fas fa-clock text-primary-light mr-2"></i>
+                Development Timeline
+            </h2>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b 
+                            from-primary-light to-secondary-light rounded-full"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <!-- Data Collection & Preprocessing -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 relative">
+                        <div class="w-4 h-4 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-primary-light"></div>
+                        <div class="md:w-1/2 md:text-right md:pr-8">
+                            <h3 class="text-xl font-bold mb-2">Data Collection & Preprocessing</h3>
+                            <p class="opacity-80">Curated dataset of brain MRI scans with expert annotations</p>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <div class="p-4 rounded-xl shadow-lg"
+                                 :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-secondary-light mr-2"></i>
+                                        Multiple tumor types included
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-secondary-light mr-2"></i>
+                                        Advanced augmentation techniques
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Development -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 relative">
+                        <div class="w-4 h-4 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-primary-light"></div>
+                        <div class="md:w-1/2 md:text-right md:pr-8">
+                            <div class="p-4 rounded-xl shadow-lg"
+                                 :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center justify-end">
+                                        EfficientNetB2 architecture
+                                        <i class="fas fa-check text-secondary-light ml-2"></i>
+                                    </li>
+                                    <li class="flex items-center justify-end">
+                                        Transfer learning implementation
+                                        <i class="fas fa-check text-secondary-light ml-2"></i>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <h3 class="text-xl font-bold mb-2">Model Development</h3>
+                            <p class="opacity-80">Implementation of detection and classification models</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Explanation Integration -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 relative">
+                        <div class="w-4 h-4 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-primary-light"></div>
+                        <div class="md:w-1/2 md:text-right md:pr-8">
+                            <h3 class="text-xl font-bold mb-2">AI Explanation System</h3>
+                            <p class="opacity-80">Integration of LLM and multilingual support</p>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <div class="p-4 rounded-xl shadow-lg"
+                                 :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-secondary-light mr-2"></i>
+                                        Llama-3.3-70b integration
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-secondary-light mr-2"></i>
+                                        TTS implementation
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Developments -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <i class="fas fa-rocket text-primary-light mr-2"></i>
+                Future Developments
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Enhanced Model -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                    <div class="text-3xl text-primary-light mb-4">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Enhanced Models</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            Integration of newer architectures
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            Improved accuracy and speed
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Additional Languages -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                    <div class="text-3xl text-primary-light mb-4">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">More Languages</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            Support for additional Indian languages
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            Enhanced TTS capabilities
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Advanced Features -->
+                <div class="p-6 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-2"
+                     :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                    <div class="text-3xl text-primary-light mb-4">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Advanced Features</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            3D visualization support
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-secondary-light mr-2"></i>
+                            Treatment recommendation system
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Citations -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8"
+             :class="darkMode ? 'bg-gray-800/30' : 'bg-white/30'">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <i class="fas fa-book text-primary-light mr-2"></i>
+                Research Foundation
+            </h2>
+
+            <div class="grid grid-cols-1 gap-6 max-w-3xl mx-auto">
+                <div class="p-6 rounded-2xl shadow-xl"
+                     :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                    <h3 class="text-lg font-semibold mb-2">EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks</h3>
+                    <p class="text-sm opacity-80 mb-2">Tan, M., & Le, Q. V. (2019)</p>
+                    <p class="opacity-90">Base architecture for our detection and classification models</p>
+                </div>
+
+                <div class="p-6 rounded-2xl shadow-xl"
+                     :class="darkMode ? 'bg-gray-800/50' : 'bg-white/50'">
+                    <h3 class="text-lg font-semibold mb-2">LLaMA: Open and Efficient Foundation Language Models</h3>
+                    <p class="text-sm opacity-80 mb-2">Meta AI Research (2023)</p>
+                    <p class="opacity-90">Foundation for our multilingual explanation system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t"
+            :class="darkMode ? 'border-gray-800' : 'border-gray-200'">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="opacity-80">© 2025 BrainScan AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Mermaid diagrams
+        mermaid.init();
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

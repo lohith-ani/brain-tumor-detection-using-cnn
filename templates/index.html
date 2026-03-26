@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Analysis System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#3498db',
+                            DEFAULT: '#3498db',
+                            dark: '#2980b9',
+                        },
+                        secondary: {
+                            light: '#2ecc71',
+                            DEFAULT: '#2ecc71',
+                            dark: '#27ae60',
+                        }
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                        '4xl': '2.5rem',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 1s ease forwards',
+                        'fade-in': 'fadeIn 1s ease forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateY(30px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                         iconBounce: {
+                            '0%, 100%': { transform: 'translateZ(20px) scale(1.1)' },
+                            '50%': { transform: 'translateZ(20px) scale(1.2)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .bg-pattern-light {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233498db' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .bg-pattern-dark {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            @apply bg-gray-200 dark:bg-gray-700;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            @apply bg-primary-light rounded-full;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            @apply bg-primary-dark;
+        }
+
+        /* Enhanced text contrast */
+        .dark .text-gray-300 {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .dark .text-gray-600 {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+
+         /* Enhanced Feature Card Hover Effects */
+        .feature-card {
+            @apply relative overflow-hidden rounded-3xl transition-all duration-500 backdrop-blur-lg;
+            transform-style: preserve-3d;
+        }
+
+        .feature-card::before {
+            content: '';
+            @apply absolute inset-0 bg-gradient-to-br from-primary-light/10 to-secondary-light/10 
+                   dark:from-primary-light/20 dark:to-secondary-light/20 opacity-0 transition-all duration-500;
+        }
+
+        .feature-card:hover {
+            @apply transform -translate-y-2;
+        }
+
+        .feature-card:hover::before {
+            @apply opacity-100;
+        }
+
+        /* Enhanced Icon Container Effects */
+        .feature-icon {
+            @apply relative transition-all duration-500 ease-out;
+            transform: translateZ(20px);
+        }
+
+        .feature-card:hover .feature-icon {
+            @apply scale-110;
+            animation: iconBounce 0.5s ease-in-out;
+        }
+
+        /* Icon Container Glow Effect */
+        .feature-icon::after {
+            content: '';
+            @apply absolute inset-0 rounded-2xl opacity-0 transition-all duration-500;
+            box-shadow: 0 0 20px theme('colors.primary.light');
+        }
+
+        .feature-card:hover .feature-icon::after {
+            @apply opacity-30;
+        }
+
+
+        /* Card Content Hover Effect */
+        .feature-card h3, 
+        .feature-card p {
+            @apply transition-all duration-500;
+        }
+
+        .feature-card:hover h3 {
+            @apply text-primary-light;
+        }
+
+        /* Enhanced Card Shadow */
+        .feature-card {
+            @apply shadow-lg transition-all duration-500;
+            box-shadow: 0 10px 30px -5px rgba(52, 152, 219, 0.1);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 20px 40px -5px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Dark Mode Adjustments */
+        .dark .feature-card {
+            box-shadow: 0 10px 30px -5px rgba(52, 152, 219, 0.05);
+        }
+
+        .dark .feature-card:hover {
+            box-shadow: 0 20px 40px -5px rgba(52, 152, 219, 0.15);
+        }
+
+
+    </style>
+</head>
+
+<body class="min-h-screen transition-all duration-300" x-data="{ darkMode: localStorage.getItem('theme') === 'dark' }"
+    :class="darkMode ? 'dark bg-gray-900 bg-pattern-dark' : 'bg-gray-50 bg-pattern-light'">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+        :class="darkMode ? 'bg-gray-900/90 border-gray-800' : 'bg-white/90 border-gray-200'"
+        style="backdrop-filter: blur(10px);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-brain text-2xl text-primary-light"></i>
+                    <span class="font-bold text-xl" :class="darkMode ? 'text-white' : 'text-gray-900'">
+                        BrainScan AI
+                    </span>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="nav-link rounded-xl px-4 py-2 transition-all duration-300"
+                        :class="darkMode ? 'text-white hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100'">
+                        <i class="fas fa-home mr-2"></i>
+                        <span class="hidden sm:inline">Home</span>
+                    </a>
+                    <a href="/detection" class="nav-link rounded-xl px-4 py-2 transition-all duration-300"
+                        :class="darkMode ? 'text-white hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100'">
+                        <i class="fas fa-microscope mr-2"></i>
+                        <span class="hidden sm:inline">Detection</span>
+                    </a>
+                    <a href="/about" class="nav-link rounded-xl px-4 py-2 transition-all duration-300"
+                        :class="darkMode ? 'text-white hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100'">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="hidden sm:inline">About</span>
+                    </a>
+
+                    <button @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light')"
+                        class="p-3 rounded-xl transition-all duration-300" :class="darkMode ? 'bg-gray-800 text-yellow-300 hover:bg-gray-700' : 
+                                             'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                        <i class="fas" :class="darkMode ? 'fa-sun' : 'fa-moon'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+        <div class="max-w-4xl w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg rounded-4xl p-8 sm:p-12
+                    shadow-2xl transform transition-all duration-500 animate-fade-in-up">
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-center mb-8
+                       bg-gradient-to-r from-primary-light to-secondary-light bg-clip-text text-transparent">
+                Advanced Brain Tumor Analysis
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-700 dark:text-white mb-12 leading-relaxed text-center">
+                Using state-of-the-art AI technology to detect and classify brain tumors with high accuracy.
+                Get detailed insights and explanations in both English and Hindi.
+            </p>
+
+            <div class="text-center">
+                <a href="/detection" class="inline-flex items-center space-x-2 px-8 py-4 bg-primary-light hover:bg-primary-dark
+                          text-white rounded-2xl font-semibold transition-all duration-300 transform
+                          hover:-translate-y-1 hover:shadow-xl">
+                    <i class="fas fa-play mr-2"></i>
+                    <span>Start Analysis</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Advanced Detection Card -->
+                <div class="feature-card bg-white/90 dark:bg-gray-800/90 p-8 rounded-3xl 
+                        transition-all duration-500">
+                    <div class="feature-icon w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-6
+                           bg-primary-light/10 dark:bg-primary-light/20">
+                        <i class="fas fa-search text-3xl text-primary-light"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white text-center">
+                        Advanced Detection
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-center">
+                        Precise tumor detection using deep learning algorithms with state-of-the-art accuracy and
+                        reliability.
+                    </p>
+                </div>
+
+                <!-- Accurate Classification Card -->
+                <div class="feature-card bg-white/90 dark:bg-gray-800/90 p-8 rounded-3xl 
+                        transition-all duration-500">
+                    <div class="feature-icon w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-6
+                           bg-primary-light/10 dark:bg-primary-light/20">
+                        <i class="fas fa-chart-pie text-3xl text-primary-light"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white text-center">
+                        Accurate Classification
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-center">
+                        Detailed classification of tumor types with confidence scores and comprehensive analysis.
+                    </p>
+                </div>
+
+                <!-- Bilingual Insights Card -->
+                <div class="feature-card bg-white/90 dark:bg-gray-800/90 p-8 rounded-3xl
+                        transition-all duration-500">
+                    <div class="feature-icon w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-6
+                           bg-primary-light/10 dark:bg-primary-light/20">
+                        <i class="fas fa-language text-3xl text-primary-light"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white text-center">
+                        Bilingual Insights
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-center">
+                        Comprehensive explanations in English and Hindi for better understanding and accessibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                observer.observe(card);
+            });
+
+            // Theme persistence
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        });
+    </script>
+</body>
+
+</html>
